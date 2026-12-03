@@ -1,0 +1,4 @@
+# 발표 대본 원문은 배포에 올리지 않습니다 (사이트에는 암호로 잠긴 lib/script.enc.ts 만 들어갑니다)
+content/
+node_modules/
+.next/

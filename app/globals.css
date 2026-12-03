@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+/*
+ * STARTUP ARENA design tokens
+ * 실제 제품(startup-arena-demo)의 CSS 토큰 값을 그대로 옮겨 IR 사이트와 제품의 톤을 맞춥니다.
+ */
+@theme {
+  --color-canvas: #e9e6de;
+  --color-canvas-deep: #dedad1;
+  --color-surface: #f6f5f1;
+  --color-surface-strong: #eeece6;
+  --color-ink: #17150f;
+  --color-ink-soft: #2a2721;
+  --color-ink-line: #3a362e;
+  --color-on-ink-muted: #b9b3a6;
+  --color-fg: #17150f;
+  --color-fg-2: #48443c;
+  --color-muted: #6b655a;
+  --color-faint: #8a8477;
+  --color-line: #e6e3dc;
+  --color-line-soft: #efece6;
+  --color-line-strong: #8f897c;
+  --color-arena: #2b4bff;
+  --color-arena-hover: #1f3ee6;
+  --color-arena-press: #1a34c7;
+  --color-yellow: #ffd400;
+  --color-success: #17b26a;
+  --color-success-text: #0e7a47;
+  --color-danger: #f04438;
+  --color-danger-text: #b42318;
+  --color-tint-blue: #eef1ff;
+  --color-tint-blue-24: #ccd4ff;
+  --color-tint-blue-30: #bfc9ff;
+  --color-tint-blue-60: #8093ff;
+  --color-tint-yellow: #fff6cc;
+  --color-tint-success: #e3f6ed;
+  --color-tint-danger: #fde9e7;
+
+  --font-sans: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --font-display: var(--font-archivo), "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", sans-serif;
+  --font-mono: var(--font-geist-mono), "Pretendard Variable", ui-monospace, Menlo, Consolas, monospace;
+
+  --radius-sheet: 14px;
+  --radius-card: 12px;
+  --radius-control: 8px;
+
+  --shadow-sheet: 0 0 0 1px #17150f0f, 0 1px 2px #17150f0a, 0 3px 10px -2px #17150f0d;
+  --shadow-float: 0 0 0 1px #17150f14, 0 18px 40px -12px #17150f40;
+  --shadow-deep: 0 30px 80px -20px #00000099;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    background: #0b0a08;
+  }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    word-break: keep-all;
+  }
+  ::selection {
+    background: var(--color-tint-blue-30);
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+}
+
+@layer components {
+  /* STARTUP ARENA 워드마크: Archivo 125% 폭 */
+  .wordmark {
+    font-family: var(--font-archivo), sans-serif;
+    font-stretch: 125%;
+    font-variation-settings: "wdth" 125;
+    font-weight: 800;
+    letter-spacing: 0.005em;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+  .num {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .eyebrow {
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+  .sheet {
+    background: #fff;
+    border-radius: var(--radius-sheet);
+    box-shadow: var(--shadow-sheet);
+  }
+  .dashed-box {
+    border: 2px dashed #8f897c;
+    border-radius: var(--radius-sheet);
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  .dot-bg {
+    background-image: radial-gradient(rgb(23 21 15 / 0.08) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+  }
+}
+
+/* 슬라이더(심사 카드 · 매출 시뮬레이터) */
+.arena-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+.arena-range:focus {
+  outline: none;
+}
+.arena-range::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--color-arena) var(--fill, 50%), #dedad1 var(--fill, 50%));
+}
+.arena-range::-moz-range-track {
+  height: 10px;
+  border-radius: 999px;
+  background: #dedad1;
+}
+.arena-range::-moz-range-progress {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--color-arena);
+}
+.arena-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -9px;
+  border-radius: 999px;
+  background: #fff;
+  border: 3px solid var(--color-arena);
+  box-shadow: 0 2px 8px rgb(23 21 15 / 0.25);
+}
+.arena-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #fff;
+  border: 3px solid var(--color-arena);
+  box-shadow: 0 2px 8px rgb(23 21 15 / 0.25);
+}
+.arena-range.on-ink::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, var(--color-yellow) var(--fill, 50%), #3a362e var(--fill, 50%));
+}
+.arena-range.on-ink::-webkit-slider-thumb {
+  border-color: var(--color-yellow);
+}
+
+@keyframes caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 1px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(43 75 255 / 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgb(43 75 255 / 0);
+  }
+}
+.pulse-ring {
+  animation: soft-pulse 1.6s ease-in-out infinite;
+}
+
+
+/* 제목 속 핵심 단어 형광펜: 슬라이드가 열리면 왼쪽부터 칠해집니다 */
+.hl {
+  background-image: linear-gradient(transparent 60%, rgb(255 212 0 / 0.92) 60%, rgb(255 212 0 / 0.92) 93%, transparent 93%);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 0.05em;
+  animation: hl-draw 0.9s 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.on-dark .hl {
+  background-image: none;
+  color: var(--color-yellow);
+  padding: 0;
+  animation: none;
+}
+@keyframes hl-draw {
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+/* 표지의 실제 화면 흐름 */
+@keyframes marquee-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+@keyframes marquee-down {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.marquee-up {
+  animation: marquee-up var(--dur, 60s) linear infinite;
+}
+.marquee-down {
+  animation: marquee-down var(--dur, 60s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret,
+  .pulse-ring,
+  .marquee-up,
+  .marquee-down {
+    animation: none;
+  }
+  .hl {
+    animation: none;
+    background-size: 100% 100%;
+  }
+}

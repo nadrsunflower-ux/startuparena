@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+.vercel
+.env*
+
+# 발표 대본 원문 (사이트·저장소에는 암호로 잠긴 lib/script.enc.ts 만 올립니다)
+content/
