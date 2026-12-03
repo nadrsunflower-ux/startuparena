@@ -26,7 +26,7 @@ export default function Closing() {
         </Reveal>
         <Reveal delay={0.12}>
           <p className="mt-[150px] text-[42px] font-bold leading-[1.35] tracking-[-0.02em] text-white/80">
-            대학은 이미 캠프에 예산을 쓰고 있습니다.
+            창업 교육에 AI가 붙어야 하는 시대입니다.
             <br />
             스타트업 아레나는 그 하루를
           </p>
