@@ -7,12 +7,21 @@ import Frame from '@/components/ui/Frame';
 import { CountUp, EASE, Reveal } from '@/components/ui/motion';
 import { PRICE } from '@/lib/data';
 
-type V = { schools: number; basic: number; pro: number; people: number };
+/** seat: 구독 강사 1명이 1년 동안 여는 캠프의 참가자 수 */
+type V = { schools: number; basic: number; pro: number; seat: number };
+
+/*
+ * AI 토큰은 구독 강사·운영사가 여는 캠프의 참가자에게만 붙습니다(대학 연간 패키지는 AI 비용 포함).
+ * 2029 SOM의 비율(구독 35명 → 참가자 약 16,700명)과 같게, 강사 1명당 연 480명(월 1회 × 40명)을
+ * 2027년부터 똑같이 적용합니다. 운영사 Pro는 동시 캠프 2개라 참가자를 2배로 셉니다.
+ */
+const SEAT = 480;
+const PRO_CAMPS = 2;
 
 const PRESETS: { id: string; label: string; total: string; note: string; v: V }[] = [
-  { id: '2027', label: '2027 계획', total: '1.8억', note: '위탁 8회(4개교) + 구독 0.2억', v: { schools: 4, basic: 3, pro: 0, people: 0 } },
-  { id: '2028', label: '2028 계획', total: '3.9억', note: '위탁 12회(6개교) + 구독 25명', v: { schools: 6, basic: 25, pro: 0, people: 0 } },
-  { id: '2029', label: '2029 SOM', total: '5.4억', note: '위탁 7개교 + 구독 35명 + AI 토큰', v: { schools: 7, basic: 35, pro: 0, people: 16700 } },
+  { id: '2027', label: '2027 계획', total: '1.8억', note: '위탁 8회(4개교) + 구독 3명 + AI 토큰', v: { schools: 4, basic: 3, pro: 0, seat: SEAT } },
+  { id: '2028', label: '2028 계획', total: '4.3억', note: '위탁 12회(6개교) + 구독 25명 + AI 토큰', v: { schools: 6, basic: 25, pro: 0, seat: SEAT } },
+  { id: '2029', label: '2029 SOM', total: '5.4억', note: '위탁 7개교 + 구독 35명 + AI 토큰', v: { schools: 7, basic: 35, pro: 0, seat: SEAT } },
 ];
 
 const won = (manwon: number) => manwon / 10000; // 만 원 → 억 원
@@ -23,7 +32,8 @@ export default function Revenue() {
 
   const consign = won(v.schools * PRICE.annualPackage);
   const sub = won(v.basic * PRICE.basic * 12) + won(v.pro * PRICE.pro * 12);
-  const token = won((v.people * PRICE.token) / 10000);
+  const people = (v.basic + v.pro * PRO_CAMPS) * v.seat; // 구독 캠프 참가자 = AI 토큰 쓰는 사람
+  const token = won((people * PRICE.token) / 10000);
   const total = consign + sub + token;
   const license = total > 0 ? ((sub + token) / total) * 100 : 0;
   const gp = consign * PRICE.marginConsign + sub * PRICE.marginSub;
@@ -37,19 +47,27 @@ export default function Revenue() {
     { k: 'schools', label: '연간 패키지 대학', min: 0, max: 20, step: 1, show: `${v.schools}개교`, sub: `× 4,000만 원 · 캠프 ${v.schools * 2}회` },
     { k: 'basic', label: '구독 강사 Basic', min: 0, max: 80, step: 1, show: `${v.basic}명`, sub: '× 월 50만 원 × 12개월' },
     { k: 'pro', label: '구독 운영사 Pro', min: 0, max: 20, step: 1, show: `${v.pro}곳`, sub: '× 월 100만 원 × 12개월' },
-    { k: 'people', label: 'AI 토큰 참가자', min: 0, max: 40000, step: 100, show: `${v.people.toLocaleString('ko-KR')}명`, sub: '× 1인당 3,000원' },
+    {
+      k: 'seat',
+      label: '구독 캠프 참가자',
+      min: 0,
+      max: 1200,
+      step: 40,
+      show: `강사당 연 ${v.seat}명`,
+      sub: `AI 토큰: 구독 캠프 참가자 ${people.toLocaleString('ko-KR')}명 × 1인당 3,000원`,
+    },
   ];
 
   const segs = [
     { label: '위탁 (연간 패키지)', value: consign, color: '#2b4bff', text: '#fff' },
     { label: '강사 구독', value: sub, color: '#ffffff', text: '#17150f' },
-    { label: 'AI 토큰', value: token, color: '#ffd400', text: '#17150f' },
+    { label: 'AI 토큰 (구독 캠프)', value: token, color: '#ffd400', text: '#17150f' },
   ];
 
   return (
     <Frame
       chapter="market"
-      source="가격은 앞 장(비즈니스 모델)과 같은 값입니다. 2027·2028 계획과 2029 SOM은 계획 가정이며 실적이 아닙니다. 매출총이익은 위탁 55%·구독 80% 가정으로 계산했고 AI 토큰은 포함하지 않았습니다."
+      source="가격은 앞 장(비즈니스 모델)과 같은 값이며, 2027·2028 계획과 2029 SOM은 계획 가정입니다. AI 토큰은 구독 강사·운영사 캠프 참가자에게만 붙습니다(대학 패키지는 AI 비용 포함). 강사 1명당 연 480명(월 1회 × 40명), 운영사는 동시 캠프 2개로 2배 가정. 매출총이익은 위탁 55%·구독 80% 가정이며 AI 토큰은 넣지 않았습니다."
       bodyClassName="pt-6 pb-6"
     >
       {/* 제목 없이 장 표시줄 바로 아래부터 프리셋 · 결과 · 조작을 크게 채운다 */}
@@ -134,7 +152,7 @@ export default function Revenue() {
                   <span className="absolute -top-2 h-9 w-[3px] rounded bg-white" style={{ left: '30%' }} />
                 </div>
                 <p className="mt-4 text-[20px] font-semibold text-white/70">
-                  <span className="text-white">▲ 30%</span> 넘으면 Phase 3 완료 기준 — &lsquo;남이 운영해도 되는가&rsquo;
+                  <span className="text-white">▲ 30%</span> 넘으면 Phase 3 완료 — 강사 구독 모델이 본격적으로 작동
                 </p>
               </div>
             </div>

@@ -164,8 +164,8 @@ export const PRICE = {
 };
 
 export const REVENUE_PLAN = [
-  { year: 2027, total: 1.8, consign: 1.6, sub: 0.2, token: 0, note: '위탁 8회 1.6억 + 구독 0.2억' },
-  { year: 2028, total: 3.9, consign: 2.4, sub: 1.5, token: 0, note: '위탁 12회 2.4억 + 구독 1.5억' },
+  { year: 2027, total: 1.8, consign: 1.6, sub: 0.2, token: 0.04, note: '위탁 8회 1.6억 + 구독 0.2억 + AI 토큰 0.04억' },
+  { year: 2028, total: 4.3, consign: 2.4, sub: 1.5, token: 0.36, note: '위탁 12회 2.4억 + 구독 1.5억 + AI 토큰 0.36억' },
   { year: 2029, total: 5.4, consign: 2.8, sub: 2.1, token: 0.5, note: '위탁 7개교 2.8억 + 구독 35명 2.1억 + AI 토큰 0.5억' },
 ];
 

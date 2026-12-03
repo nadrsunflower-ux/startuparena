@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { BrainCircuit, Building2, Presentation } from 'lucide-react';
+import { BrainCircuit, Building2, Info, Presentation } from 'lucide-react';
 import Frame, { Hl } from '@/components/ui/Frame';
 import { Appear, useSteps } from '@/components/ui/build';
 import { BASE_DELAY, CountUp, EASE, Reveal } from '@/components/ui/motion';
@@ -25,7 +25,7 @@ export default function WhyNow() {
       chapter="problem"
       title={
         <>
-          대학은 <Hl>이미 창업캠프에 예산을</Hl> 쓰고 있습니다
+          창업교육에 <Hl>AI가 붙어야 하는 시대</Hl>입니다
         </>
       }
       source="출처: 서울특별시 보도자료(캠퍼스타운 참여대학 공모·선정, 2025)"
@@ -47,9 +47,9 @@ export default function WhyNow() {
           <Reveal delay={0.2}>
             <p className="flex items-baseline gap-4">
               <span className="text-[76px] font-extrabold text-faint">×</span>
-              <span className="text-[76px] font-extrabold tracking-[-0.03em]">연</span>
+              <span className="text-[44px] font-extrabold tracking-[-0.03em] text-fg-2">연간 사업비</span>
               <span className="num text-[210px] font-extrabold leading-[0.95] tracking-[-0.04em] text-arena">
-                <CountUp to={12} duration={1.3} delay={0.6} />
+                <CountUp to={15} duration={1.3} delay={0.6} />
               </span>
               <span className="text-[76px] font-extrabold tracking-[-0.03em]">억 원</span>
             </p>
@@ -67,6 +67,15 @@ export default function WhyNow() {
               </motion.span>
             ))}
           </div>
+          {/* 금액보다 조건이 핵심: 사업비가 전부 창업교육비는 아님 */}
+          <Reveal delay={0.9} y={8}>
+            <p className="mt-7 flex items-center gap-3 text-[25px] font-semibold text-fg-2">
+              <Info size={26} className="shrink-0 text-muted" />
+              <span>
+                사업비 전체가 창업교육비는 아닙니다. 달라진 것은 금액이 아니라 <b className="font-extrabold text-ink">조건</b>입니다.
+              </span>
+            </p>
+          </Reveal>
         </div>
 
         {/* 붙은 조건 */}

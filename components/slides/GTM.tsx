@@ -9,7 +9,7 @@ import { BASE_DELAY, EASE } from '@/components/ui/motion';
 const STAGES = [
   { n: 1, tag: '운영 중', title: '2개의 대학지원단과 계약 완료', body: '중앙대학교 캠퍼스타운\n남서울대학교 앵커사업단', h: 310, solid: true },
   { n: 2, tag: '확장 준비', title: '6곳 이상의 계약 체결 목표', body: '경희대학교 캠퍼스타운 외 3곳', h: 350, solid: true },
-  { n: 3, tag: '확장', title: '캠퍼스타운·RISE 대학', body: '창업지원단 실무자 네트워크 접점부터', h: 390 },
+  { n: 3, tag: '확장', title: '캠퍼스타운·ANCHOR 대학', body: '창업지원단 실무자 네트워크 접점부터', h: 390 },
   { n: 4, tag: '라이선스', title: '외부 강사·교육 운영사', body: '파트너사 강사가 먼저 쓰며\n품질 여부 검증', h: 430 },
 ];
 

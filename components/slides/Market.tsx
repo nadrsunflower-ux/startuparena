@@ -19,7 +19,7 @@ export default function Market() {
 
   const rows = [
     { k: 'TAM', v: m.tam, dec: 0, scope: '전국 대학의 단기 창업캠프 지출', calc: `322개교 × 연 2회 × ${unit}` },
-    { k: 'SAM', v: m.sam, dec: 0, scope: '서울 RISE 수행 대학', calc: `35개교 × 연 2회 × ${unit}` },
+    { k: 'SAM', v: m.sam, dec: 0, scope: '서울 ANCHOR 수행 대학', calc: `35개교 × 연 2회 × ${unit}` },
     { k: 'SOM', v: MARKET.som, dec: 1, scope: '2029년 확보 목표', calc: '위탁 7개교 × 4,000만 원 + 구독 35명 × 월 50만 원 × 12 + AI 토큰 0.5억 원' },
   ];
 
