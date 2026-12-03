@@ -83,6 +83,14 @@ npm run build && npm start   # http://localhost:3100
 - 공통 틀: `components/ui/Frame.tsx` (장 표시줄 · 제목 · 형광펜 `Hl`), 단계: `components/ui/build.tsx` (`useSteps`, `Appear`)
 - 발표자 이름·소속: 표지(`Cover.tsx`) 아래 줄, 팀(`Team.tsx`) 카드, 마무리(`Closing.tsx`) 감사합니다 아래
 
+## 배포 · 저장소
+
+- 배포 주소: https://startuparena.vercel.app (Vercel 프로젝트 `startuparena`, 연결 정보는 이 폴더의 `.vercel`)
+- 저장소: https://github.com/nadrsunflower-ux/startuparena (공개). 발표 대본 원문 `content/`는 올리지 않습니다(`.gitignore`, `.vercelignore`).
+- 다시 배포: 이 폴더에서 `vercel deploy --prod --yes`. 저장소에 올릴 때는 `git add -A` → `git commit` → `git push`.
+- git 데이터는 iCloud가 내려보내지 않도록 홈 폴더의 `Developer/startuparena.git`에 두었고, 이 폴더의 `.git`은 그 위치를 가리키는 파일입니다.
+- 커밋·배포 전에는 iCloud가 내려보낸 파일이 없는지 먼저 확인하세요(아래). 내려간 파일은 빈 파일로 올라갈 수 있습니다.
+
 ## 주의: 바탕화면 iCloud 동기화
 
 이 폴더는 iCloud로 동기화되는 바탕화면 안에 있습니다. 저장 공간이 부족하면 macOS가 파일을 iCloud에만 남기고 기기에서 지워
