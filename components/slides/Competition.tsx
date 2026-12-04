@@ -57,7 +57,6 @@ export default function Competition() {
           우리는 <Hl>운영 시스템</Hl>을 팝니다
         </>
       }
-      source="각 사가 직접 작성한 제안서·리플렛(2026~2027년판) 기준. ‘미확인’은 공개 자료에서 확인하지 못했다는 뜻이며, 없다는 뜻이 아닙니다. 자체 운영 열은 일반적인 상황을 가정했습니다."
     >
       <div className="flex h-full flex-col gap-5">
         <motion.div

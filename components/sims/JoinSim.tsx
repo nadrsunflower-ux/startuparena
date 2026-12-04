@@ -105,7 +105,6 @@ export default function JoinSim() {
         title="코드와 닉네임만으로"
         accent="가입 없이 바로 입장합니다"
         aside={<SimControls tl={tl} shots={SHOTS} />}
-        footnote="실제 제품 흐름을 재현한 시뮬레이션입니다. 캠프 코드 NURI26 · 시연용 가상 데이터. 휴대폰 화면을 누르면 직접 입력해 볼 수 있어요."
       >
         <div className="grid h-full grid-cols-[1fr_390px] gap-8">
           <div className="flex items-center justify-center gap-10">

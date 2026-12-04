@@ -49,7 +49,6 @@ export default function Team() {
           제품을 만든 사람이 <Hl>직접 운영</Hl>합니다
         </>
       }
-      source="경력은 본인 확인 기준입니다. 자문단은 확정된 사람이 없어 적지 않았습니다."
     >
       <div className="grid h-full grid-cols-[1fr_1fr_560px] gap-7">
         {PEOPLE.map((p, i) => (

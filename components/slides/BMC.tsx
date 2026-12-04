@@ -103,8 +103,7 @@ export default function BMC() {
           ))}
         </Reveal>
       }
-      source="가격과 고객 정의는 비즈니스 모델 장과 같은 값입니다. 파트너사 강사료와 개발 총괄 보수는 계약으로 확정할 예정입니다."
-      bodyClassName="pt-9 pb-4"
+      bodyClassName="pt-9 pb-16"
     >
       <div className="flex h-full flex-col gap-4">
         <div className="grid min-h-0 flex-1 grid-cols-5 grid-rows-2 gap-4">

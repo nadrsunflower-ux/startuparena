@@ -48,7 +48,6 @@ export default function Roadmap() {
           18개월 동안 <Hl>세 가지 질문</Hl>에 차례로 답합니다
         </>
       }
-      source="모든 수치는 계획 가정이며 실적이 아닙니다. 2027년: 위탁 8회 1.6억 원 + 구독 0.2억 원. 2028년: 위탁 12회 2.4억 원 + 구독 1.5억 원. 위탁 단가는 회당 2,000만 원입니다."
     >
       <div className="flex h-full flex-col gap-6">
         <div className="grid flex-1 grid-cols-3 gap-6">

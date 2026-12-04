@@ -21,7 +21,6 @@ export default function Solution() {
           산출물을 남길 수 있습니다.
         </>
       }
-      source="기능 근거: 서비스 소개 영상(약 0:16~4:20). 영상에 나온 기능은 모두 개발이 끝났습니다."
     >
       <div className="flex h-full flex-col justify-center gap-6">
         {/* 기존 캠프 */}

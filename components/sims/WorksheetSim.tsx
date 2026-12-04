@@ -97,7 +97,6 @@ export default function WorksheetSim() {
         title="AI 코치가 묻고 채점하고"
         accent="팀이 확정해야 다음 단계로 갑니다"
         aside={<SimControls tl={tl} shots={SHOTS} />}
-        footnote="실제 제품 흐름을 재현한 시뮬레이션입니다. 팀·아이템(두더지 창고)·문장은 데모 캠프의 시연용 가상 데이터이며, 점수 축과 기준 점수는 예시입니다."
       >
         <div className="grid h-full grid-cols-[1fr_390px] gap-8">
           <div className="flex h-full max-h-[812px] flex-col overflow-hidden rounded-[20px] bg-canvas-deep shadow-float ring-1 ring-black/5">

@@ -35,7 +35,6 @@ export default function BusinessModel() {
     <Frame
       chapter="market"
       title="STARTUP ARENA 비즈니스모델"
-      source="계약 근거: 용역 수의계약은 추정가격 2,000만 원 이하, 청년창업기업과는 5,000만 원 이하(국가계약법 시행령 제26조, 지방계약법 시행령 제25조). 운영 중인 계약은 현재 파트너사 명의입니다. 매출총이익률 가정: 위탁 55%, 구독 80%."
     >
       <div className="flex h-full flex-col">
         <div className="grid flex-1 grid-cols-[1fr_300px_1fr] items-center">

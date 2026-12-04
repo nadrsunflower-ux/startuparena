@@ -34,7 +34,6 @@ export default function Funding() {
           재계약과 라이선스 확산을 증명합니다
         </>
       }
-      source="급여·채용 시점·마진·매출은 모두 계획 가정입니다. 정부 지원금은 선정 결과에 따라 달라집니다. 기업가치와 지분율은 정하지 않았으며 투자자와 협의합니다."
     >
       <div className="grid h-full grid-cols-[780px_1fr] gap-14">
         {/* 얼마가, 왜 */}

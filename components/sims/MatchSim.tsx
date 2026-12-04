@@ -72,7 +72,6 @@ export default function MatchSim() {
         title="38문항 성향 검사로"
         accent="역할과 성향이 섞인 팀을 자동으로 짭니다"
         aside={<SimControls tl={tl} shots={SHOTS} />}
-        footnote="실제 제품 흐름을 재현한 시뮬레이션입니다. 검사 문항은 예시이며, 참가자 이름·유형·팀 구성은 시연용 가상 데이터입니다."
       >
         <div className="grid h-full grid-cols-[1fr_390px] gap-8">
           <div className="flex items-center justify-center gap-9">

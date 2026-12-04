@@ -62,13 +62,11 @@ type FrameProps = {
   dark?: boolean;
   /** 제목 오른쪽 (예: 시연 컨트롤) */
   aside?: React.ReactNode;
-  /** 맨 아래 출처·각주 */
-  source?: React.ReactNode;
   bodyClassName?: string;
   children: React.ReactNode;
 };
 
-export default function Frame({ chapter, title, sub, size = 'lg', dark, aside, source, bodyClassName, children }: FrameProps) {
+export default function Frame({ chapter, title, sub, size = 'lg', dark, aside, bodyClassName, children }: FrameProps) {
   const md = size === 'md';
   return (
     <div className={`absolute inset-0 flex flex-col ${dark ? 'on-dark bg-ink text-white' : 'bg-canvas text-fg'}`}>
@@ -90,8 +88,7 @@ export default function Frame({ chapter, title, sub, size = 'lg', dark, aside, s
           {aside && <div className="shrink-0 pb-1.5">{aside}</div>}
         </header>
       )}
-      <main className={`relative min-h-0 flex-1 px-[120px] ${bodyClassName ?? (md ? 'pb-3 pt-6' : source ? 'pb-6 pt-12' : 'pb-16 pt-12')}`}>{children}</main>
-      {source && <footer className={`shrink-0 px-[120px] pb-8 text-[16px] leading-snug ${dark ? 'text-white/45' : 'text-muted'}`}>{source}</footer>}
+      <main className={`relative min-h-0 flex-1 px-[120px] ${bodyClassName ?? (md ? 'pb-3 pt-6' : 'pb-16 pt-12')}`}>{children}</main>
     </div>
   );
 }

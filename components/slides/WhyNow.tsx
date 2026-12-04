@@ -28,7 +28,6 @@ export default function WhyNow() {
           창업교육에 <Hl>AI가 붙어야 하는 시대</Hl>입니다
         </>
       }
-      source="출처: 서울특별시 보도자료(캠퍼스타운 참여대학 공모·선정, 2025)"
     >
       <div className="grid h-full grid-cols-[1fr_760px] items-center gap-16">
         {/* 큰 숫자 */}

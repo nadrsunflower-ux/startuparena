@@ -30,7 +30,6 @@ export default function Problem() {
           <Hl>발표 파일 하나만</Hl> 남습니다
         </>
       }
-      source="학생·강사 문제는 캠프 운영 현장에서 관찰한 내용이며 2027년 캠프부터 측정합니다."
     >
       <div className="grid h-full grid-cols-[520px_1fr] gap-20">
         {/* 기존 캠프의 하루 */}

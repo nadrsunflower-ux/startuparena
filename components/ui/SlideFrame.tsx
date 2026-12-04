@@ -5,7 +5,6 @@ import Frame, { Hl } from './Frame';
 type Props = {
   title: React.ReactNode;
   accent?: React.ReactNode;
-  footnote?: React.ReactNode;
   /** 제목 오른쪽 (시연 컨트롤) */
   aside?: React.ReactNode;
   compact?: boolean;
@@ -13,7 +12,7 @@ type Props = {
 };
 
 /** 시연 슬라이드 틀: 한 줄 제목 + 넓은 본문 */
-export default function SlideFrame({ title, accent, footnote, aside, children }: Props) {
+export default function SlideFrame({ title, accent, aside, children }: Props) {
   return (
     <Frame
       chapter="product"
@@ -24,7 +23,6 @@ export default function SlideFrame({ title, accent, footnote, aside, children }:
         </>
       }
       aside={aside}
-      source={footnote}
     >
       {children}
     </Frame>

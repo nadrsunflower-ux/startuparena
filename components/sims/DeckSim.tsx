@@ -106,7 +106,6 @@ export default function DeckSim() {
         title="확정하면 슬라이드가 채워지고"
         accent="PPTX로 가져갑니다"
         aside={<SimControls tl={tl} shots={SHOTS} />}
-        footnote="실제 제품 흐름을 재현한 시뮬레이션입니다. 슬라이드 내용은 데모 캠프 3팀(두더지 창고)의 시연용 가상 데이터입니다."
       >
         <div className="grid h-full grid-cols-[1fr_390px] gap-8">
           <div className="grid h-full max-h-[812px] grid-cols-[300px_1fr_250px] gap-5 overflow-hidden rounded-[20px] bg-canvas-deep p-5 shadow-float ring-1 ring-black/5">

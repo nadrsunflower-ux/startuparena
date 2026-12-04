@@ -33,7 +33,6 @@ export default function Market() {
           라이선스로 <Hl>전국 129억 원</Hl>까지
         </>
       }
-      source="출처: 교육부·대교협 2025년 10월 대학정보공시 분석 대상 322개교, 서울시 RISE 수행대학 35개교(2025). 단가와 횟수는 운영 중인 계약 1건 기준(연 2회, 회당 2,000만 원). 외부 제안서 단가(1회 약 1,000만 원)를 쓰면 TAM 약 64억 원, SAM 약 7억 원입니다."
     >
       <div className="grid h-full grid-cols-[620px_1fr] gap-16">
         {/* 원 그림 */}

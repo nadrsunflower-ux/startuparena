@@ -35,8 +35,7 @@ export default function Product() {
           </span>
         </Reveal>
       }
-      source="화면: 데모 사이트(startup-arena-demo.vercel.app) 캡처. 화면 속 대학명·참가자 이름·점수는 시연용 가상 데이터입니다."
-      bodyClassName="pt-10 pb-4"
+      bodyClassName="pt-10 pb-16"
     >
       <div className="flex h-full flex-col justify-center gap-7">
         {/* 학생의 하루 */}

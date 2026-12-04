@@ -67,8 +67,7 @@ export default function Revenue() {
   return (
     <Frame
       chapter="market"
-      source="가격은 앞 장(비즈니스 모델)과 같은 값이며, 2027·2028 계획과 2029 SOM은 계획 가정입니다. AI 토큰은 구독 강사·운영사 캠프 참가자에게만 붙습니다(대학 패키지는 AI 비용 포함). 강사 1명당 연 480명(월 1회 × 40명), 운영사는 동시 캠프 2개로 2배 가정. 매출총이익은 위탁 55%·구독 80% 가정이며 AI 토큰은 넣지 않았습니다."
-      bodyClassName="pt-6 pb-6"
+      bodyClassName="pt-6 pb-16"
     >
       {/* 제목 없이 장 표시줄 바로 아래부터 프리셋 · 결과 · 조작을 크게 채운다 */}
       <div className="flex h-full flex-col gap-7">

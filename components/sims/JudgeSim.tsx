@@ -119,7 +119,6 @@ export default function JudgeSim() {
         title="4개 항목 심사가 끝나면"
         accent="리더보드로 순위를 공개합니다"
         aside={<SimControls tl={tl} shots={SHOTS} />}
-        footnote="실제 제품 흐름을 재현한 시뮬레이션입니다. 심사 항목: 문제 명확성·해결책·근거·전달력(각 25점). 팀·점수는 시연용 가상 데이터이며 3팀 점수는 심사위원 3명 평균입니다."
       >
         <div className="grid h-full grid-cols-[1fr_390px] gap-8">
           <div className="flex h-full max-h-[812px] gap-6">

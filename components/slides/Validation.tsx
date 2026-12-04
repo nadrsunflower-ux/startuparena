@@ -48,7 +48,6 @@ export default function Validation() {
           성공 기준을 <Hl>숫자로</Hl> 정했습니다
         </>
       }
-      source="C대 운영과 K대 준비는 대표 확인 사항이며, 공개할 수 있는 성과 데이터는 아직 없습니다. 성공 기준과 기한은 계획 가정입니다."
     >
       <div className="relative flex h-full flex-col justify-center">
         {/* 세로 시간 축 */}

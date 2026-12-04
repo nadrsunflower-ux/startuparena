@@ -164,7 +164,6 @@ export default function ConsoleSim() {
         title="강사 한 명이 콘솔 하나로"
         accent="모든 팀을 동시에 운영합니다"
         aside={<SimControls tl={tl} shots={SHOTS} />}
-        footnote="실제 제품 흐름을 재현한 시뮬레이션입니다. 버튼(+분, 공지, 배정, 관전, 다음 섹션)을 직접 눌러 볼 수 있어요. 팀·이름·수치는 시연용 가상 데이터입니다."
       >
         <div className="grid h-full grid-cols-[1fr_390px] gap-8">
           <div className="flex h-full max-h-[812px] flex-col overflow-hidden rounded-[20px] bg-canvas-deep shadow-float ring-1 ring-black/5">

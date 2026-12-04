@@ -27,8 +27,7 @@ export default function GTM() {
     <Frame
       chapter="growth"
       title="STARTUP ARENA 성장계획"
-      source="계약 현황은 대표 확인 사항이며, 공개할 수 있는 성과 데이터는 아직 없습니다. 예산 일정과 성공 기준은 계획 가정입니다. 청년창업기업 수의계약 특례에는 대표 연령·업력 요건이 있습니다."
-      bodyClassName="pt-8 pb-5"
+      bodyClassName="pt-8 pb-16"
     >
       <div className="flex h-full flex-col gap-6">
         {/* 4단계 계단 */}
